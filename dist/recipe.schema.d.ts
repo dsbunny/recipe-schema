@@ -8,6 +8,7 @@ export declare namespace RecipeSchema {
     const HTMLImageElementSchema: z.ZodObject<{
         "@type": z.ZodLiteral<"HTMLImageElement">;
         asset_id: z.ZodUUID;
+        derived_asset_id: z.ZodOptional<z.ZodUUID>;
         version: z.ZodNumber;
         name: z.ZodString;
         href: z.ZodURL;
@@ -27,6 +28,7 @@ export declare namespace RecipeSchema {
     const HTMLVideoElementSchema: z.ZodObject<{
         "@type": z.ZodLiteral<"HTMLVideoElement">;
         asset_id: z.ZodUUID;
+        derived_asset_id: z.ZodOptional<z.ZodUUID>;
         version: z.ZodNumber;
         name: z.ZodString;
         href: z.ZodURL;
@@ -63,6 +65,7 @@ export declare namespace RecipeSchema {
     const CustomElementSchema: z.ZodObject<{
         "@type": z.ZodLiteral<"CustomElement">;
         asset_id: z.ZodUUID;
+        derived_asset_id: z.ZodOptional<z.ZodUUID>;
         version: z.ZodNumber;
         name: z.ZodString;
         href: z.ZodURL;
@@ -85,6 +88,7 @@ export declare namespace RecipeSchema {
                 hex: z.ZodString;
             }, z.core.$strip>;
             asset_id: z.ZodUUID;
+            derived_asset_id: z.ZodOptional<z.ZodUUID>;
             version: z.ZodNumber;
             name: z.ZodString;
             href: z.ZodURL;
@@ -101,6 +105,7 @@ export declare namespace RecipeSchema {
                 hex: z.ZodString;
             }, z.core.$strip>;
             asset_id: z.ZodUUID;
+            derived_asset_id: z.ZodOptional<z.ZodUUID>;
             version: z.ZodNumber;
             name: z.ZodString;
             href: z.ZodURL;
@@ -190,6 +195,7 @@ export declare namespace RecipeSchema {
     const PlaylistEntrySchema: z.ZodUnion<readonly [z.ZodObject<{
         "@type": z.ZodLiteral<"HTMLImageElement">;
         asset_id: z.ZodUUID;
+        derived_asset_id: z.ZodOptional<z.ZodUUID>;
         version: z.ZodNumber;
         name: z.ZodString;
         href: z.ZodURL;
@@ -207,6 +213,7 @@ export declare namespace RecipeSchema {
     }, z.core.$strip>, z.ZodObject<{
         "@type": z.ZodLiteral<"HTMLVideoElement">;
         asset_id: z.ZodUUID;
+        derived_asset_id: z.ZodOptional<z.ZodUUID>;
         version: z.ZodNumber;
         name: z.ZodString;
         href: z.ZodURL;
@@ -224,6 +231,7 @@ export declare namespace RecipeSchema {
     }, z.core.$strip>, z.ZodObject<{
         "@type": z.ZodLiteral<"CustomElement">;
         asset_id: z.ZodUUID;
+        derived_asset_id: z.ZodOptional<z.ZodUUID>;
         version: z.ZodNumber;
         name: z.ZodString;
         href: z.ZodURL;
@@ -246,6 +254,7 @@ export declare namespace RecipeSchema {
                 hex: z.ZodString;
             }, z.core.$strip>;
             asset_id: z.ZodUUID;
+            derived_asset_id: z.ZodOptional<z.ZodUUID>;
             version: z.ZodNumber;
             name: z.ZodString;
             href: z.ZodURL;
@@ -262,6 +271,7 @@ export declare namespace RecipeSchema {
                 hex: z.ZodString;
             }, z.core.$strip>;
             asset_id: z.ZodUUID;
+            derived_asset_id: z.ZodOptional<z.ZodUUID>;
             version: z.ZodNumber;
             name: z.ZodString;
             href: z.ZodURL;
@@ -293,9 +303,11 @@ export declare namespace RecipeSchema {
         playlist_id: z.ZodUUID;
         name: z.ZodString;
         tags: z.ZodArray<z.ZodString>;
+        is_derived: z.ZodDefault<z.ZodBoolean>;
         entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
             "@type": z.ZodLiteral<"HTMLImageElement">;
             asset_id: z.ZodUUID;
+            derived_asset_id: z.ZodOptional<z.ZodUUID>;
             version: z.ZodNumber;
             name: z.ZodString;
             href: z.ZodURL;
@@ -313,6 +325,7 @@ export declare namespace RecipeSchema {
         }, z.core.$strip>, z.ZodObject<{
             "@type": z.ZodLiteral<"HTMLVideoElement">;
             asset_id: z.ZodUUID;
+            derived_asset_id: z.ZodOptional<z.ZodUUID>;
             version: z.ZodNumber;
             name: z.ZodString;
             href: z.ZodURL;
@@ -330,6 +343,7 @@ export declare namespace RecipeSchema {
         }, z.core.$strip>, z.ZodObject<{
             "@type": z.ZodLiteral<"CustomElement">;
             asset_id: z.ZodUUID;
+            derived_asset_id: z.ZodOptional<z.ZodUUID>;
             version: z.ZodNumber;
             name: z.ZodString;
             href: z.ZodURL;
@@ -352,6 +366,7 @@ export declare namespace RecipeSchema {
                     hex: z.ZodString;
                 }, z.core.$strip>;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -368,6 +383,7 @@ export declare namespace RecipeSchema {
                     hex: z.ZodString;
                 }, z.core.$strip>;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -407,9 +423,11 @@ export declare namespace RecipeSchema {
             playlist_id: z.ZodUUID;
             name: z.ZodString;
             tags: z.ZodArray<z.ZodString>;
+            is_derived: z.ZodDefault<z.ZodBoolean>;
             entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
                 "@type": z.ZodLiteral<"HTMLImageElement">;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -427,6 +445,7 @@ export declare namespace RecipeSchema {
             }, z.core.$strip>, z.ZodObject<{
                 "@type": z.ZodLiteral<"HTMLVideoElement">;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -444,6 +463,7 @@ export declare namespace RecipeSchema {
             }, z.core.$strip>, z.ZodObject<{
                 "@type": z.ZodLiteral<"CustomElement">;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -466,6 +486,7 @@ export declare namespace RecipeSchema {
                         hex: z.ZodString;
                     }, z.core.$strip>;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -482,6 +503,7 @@ export declare namespace RecipeSchema {
                         hex: z.ZodString;
                     }, z.core.$strip>;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -605,6 +627,7 @@ export declare namespace RecipeSchema {
                 hex: z.ZodString;
             }, z.core.$strip>;
             asset_id: z.ZodUUID;
+            derived_asset_id: z.ZodOptional<z.ZodUUID>;
             version: z.ZodNumber;
             name: z.ZodString;
             href: z.ZodURL;
@@ -621,6 +644,7 @@ export declare namespace RecipeSchema {
                 hex: z.ZodString;
             }, z.core.$strip>;
             asset_id: z.ZodUUID;
+            derived_asset_id: z.ZodOptional<z.ZodUUID>;
             version: z.ZodNumber;
             name: z.ZodString;
             href: z.ZodURL;
@@ -704,6 +728,7 @@ export declare namespace RecipeSchema {
                     hex: z.ZodString;
                 }, z.core.$strip>;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -720,6 +745,7 @@ export declare namespace RecipeSchema {
                     hex: z.ZodString;
                 }, z.core.$strip>;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -757,9 +783,11 @@ export declare namespace RecipeSchema {
                 playlist_id: z.ZodUUID;
                 name: z.ZodString;
                 tags: z.ZodArray<z.ZodString>;
+                is_derived: z.ZodDefault<z.ZodBoolean>;
                 entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
                     "@type": z.ZodLiteral<"HTMLImageElement">;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -777,6 +805,7 @@ export declare namespace RecipeSchema {
                 }, z.core.$strip>, z.ZodObject<{
                     "@type": z.ZodLiteral<"HTMLVideoElement">;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -794,6 +823,7 @@ export declare namespace RecipeSchema {
                 }, z.core.$strip>, z.ZodObject<{
                     "@type": z.ZodLiteral<"CustomElement">;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -816,6 +846,7 @@ export declare namespace RecipeSchema {
                             hex: z.ZodString;
                         }, z.core.$strip>;
                         asset_id: z.ZodUUID;
+                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
                         version: z.ZodNumber;
                         name: z.ZodString;
                         href: z.ZodURL;
@@ -832,6 +863,7 @@ export declare namespace RecipeSchema {
                             hex: z.ZodString;
                         }, z.core.$strip>;
                         asset_id: z.ZodUUID;
+                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
                         version: z.ZodNumber;
                         name: z.ZodString;
                         href: z.ZodURL;
@@ -934,9 +966,11 @@ export declare namespace RecipeSchema {
             playlist_id: z.ZodUUID;
             name: z.ZodString;
             tags: z.ZodArray<z.ZodString>;
+            is_derived: z.ZodDefault<z.ZodBoolean>;
             entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
                 "@type": z.ZodLiteral<"HTMLImageElement">;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -954,6 +988,7 @@ export declare namespace RecipeSchema {
             }, z.core.$strip>, z.ZodObject<{
                 "@type": z.ZodLiteral<"HTMLVideoElement">;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -971,6 +1006,7 @@ export declare namespace RecipeSchema {
             }, z.core.$strip>, z.ZodObject<{
                 "@type": z.ZodLiteral<"CustomElement">;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -993,6 +1029,7 @@ export declare namespace RecipeSchema {
                         hex: z.ZodString;
                     }, z.core.$strip>;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -1009,6 +1046,7 @@ export declare namespace RecipeSchema {
                         hex: z.ZodString;
                     }, z.core.$strip>;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -1092,6 +1130,7 @@ export declare namespace RecipeSchema {
                     hex: z.ZodString;
                 }, z.core.$strip>;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -1108,6 +1147,7 @@ export declare namespace RecipeSchema {
                     hex: z.ZodString;
                 }, z.core.$strip>;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -1145,9 +1185,11 @@ export declare namespace RecipeSchema {
                 playlist_id: z.ZodUUID;
                 name: z.ZodString;
                 tags: z.ZodArray<z.ZodString>;
+                is_derived: z.ZodDefault<z.ZodBoolean>;
                 entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
                     "@type": z.ZodLiteral<"HTMLImageElement">;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -1165,6 +1207,7 @@ export declare namespace RecipeSchema {
                 }, z.core.$strip>, z.ZodObject<{
                     "@type": z.ZodLiteral<"HTMLVideoElement">;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -1182,6 +1225,7 @@ export declare namespace RecipeSchema {
                 }, z.core.$strip>, z.ZodObject<{
                     "@type": z.ZodLiteral<"CustomElement">;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -1204,6 +1248,7 @@ export declare namespace RecipeSchema {
                             hex: z.ZodString;
                         }, z.core.$strip>;
                         asset_id: z.ZodUUID;
+                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
                         version: z.ZodNumber;
                         name: z.ZodString;
                         href: z.ZodURL;
@@ -1220,6 +1265,7 @@ export declare namespace RecipeSchema {
                             hex: z.ZodString;
                         }, z.core.$strip>;
                         asset_id: z.ZodUUID;
+                        derived_asset_id: z.ZodOptional<z.ZodUUID>;
                         version: z.ZodNumber;
                         name: z.ZodString;
                         href: z.ZodURL;
@@ -1322,9 +1368,11 @@ export declare namespace RecipeSchema {
             playlist_id: z.ZodUUID;
             name: z.ZodString;
             tags: z.ZodArray<z.ZodString>;
+            is_derived: z.ZodDefault<z.ZodBoolean>;
             entries: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
                 "@type": z.ZodLiteral<"HTMLImageElement">;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -1342,6 +1390,7 @@ export declare namespace RecipeSchema {
             }, z.core.$strip>, z.ZodObject<{
                 "@type": z.ZodLiteral<"HTMLVideoElement">;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -1359,6 +1408,7 @@ export declare namespace RecipeSchema {
             }, z.core.$strip>, z.ZodObject<{
                 "@type": z.ZodLiteral<"CustomElement">;
                 asset_id: z.ZodUUID;
+                derived_asset_id: z.ZodOptional<z.ZodUUID>;
                 version: z.ZodNumber;
                 name: z.ZodString;
                 href: z.ZodURL;
@@ -1381,6 +1431,7 @@ export declare namespace RecipeSchema {
                         hex: z.ZodString;
                     }, z.core.$strip>;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;
@@ -1397,6 +1448,7 @@ export declare namespace RecipeSchema {
                         hex: z.ZodString;
                     }, z.core.$strip>;
                     asset_id: z.ZodUUID;
+                    derived_asset_id: z.ZodOptional<z.ZodUUID>;
                     version: z.ZodNumber;
                     name: z.ZodString;
                     href: z.ZodURL;

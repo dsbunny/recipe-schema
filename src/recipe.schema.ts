@@ -27,6 +27,8 @@ export namespace RecipeSchema {
 			.describe("Type of the HTML element"),
 		asset_id: z.uuid()
 			.describe("DAM asset ID of the image"),
+		derived_asset_id: z.uuid().optional()
+			.describe("Optional DAM asset ID of the derived image"),
 		version: z.number().min(1)
 			.describe('The version number of the asset'),
 		name: z.string().min(1).max(100)
@@ -59,6 +61,8 @@ export namespace RecipeSchema {
 			.describe("Type of the HTML element"),
 		asset_id: z.uuid()
 			.describe("DAM asset ID of the video"),
+		derived_asset_id: z.uuid().optional()
+			.describe("Optional DAM asset ID of the derived video"),
 		version: z.number().min(1)
 			.describe('The version number of the asset'),
 		name: z.string().min(1).max(100)
@@ -119,6 +123,8 @@ export namespace RecipeSchema {
 			.describe("Type of the custom element"),
 		asset_id: z.uuid()
 			.describe("DAM asset ID of the custom element"),
+		derived_asset_id: z.uuid().optional()
+			.describe("Optional DAM asset ID of the derived custom element"),
 		version: z.number().min(1)
 			.describe('The version number of the asset'),
 		name: z.string().min(1).max(100)
@@ -241,6 +247,8 @@ export namespace RecipeSchema {
 			.describe('The name of the playlist'),
 		tags: z.array(z.string().max(64))
 			.describe('The tags of the playlist'),
+		is_derived: z.boolean().default(false)
+			.describe("Whether one or more entries reference a derived asset"),
 		entries: z.array(PlaylistEntrySchema)
 			.describe("Array of entries"),
 	}).register(dsbunnyRegistry, {
