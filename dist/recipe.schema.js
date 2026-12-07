@@ -163,30 +163,30 @@ export var RecipeSchema;
             .describe("Frequency of the recurrence rule"),
         interval: z.number().int().min(1).max(1000).optional()
             .describe("Interval of the recurrence rule"),
-        firstDayOfWeek: z.enum(["mo", "tu", "we", "th", "fr", "sa", "su"]).optional()
+        first_day_of_week: z.enum(["mo", "tu", "we", "th", "fr", "sa", "su"]).optional()
             .describe("First day of the week"),
-        byDay: z.array(z.object({
+        by_day: z.array(z.object({
             day: z.enum(["mo", "tu", "we", "th", "fr", "sa", "su"]),
-            nthOfPeriod: z.number().int().optional(),
+            nth_of_period: z.number().int().optional(),
         })).optional()
             .describe("Array of Nth days"),
-        byMonthDay: z.array(z.number().int().min(1).max(31)).optional()
+        by_month_day: z.array(z.number().int().min(1).max(31)).optional()
             .describe("Array of month days"),
-        byMonth: z.array(z.number().int().min(1).max(12)).optional()
+        by_month: z.array(z.number().int().min(1).max(12)).optional()
             .describe("Array of months"),
-        byYearDay: z.array(z.number().int().min(1).max(366)).optional()
+        by_year_day: z.array(z.number().int().min(1).max(366)).optional()
             .describe("Array of year days"),
-        byWeekNo: z.array(z.number().int().min(1).max(53)).optional()
+        by_week_no: z.array(z.number().int().min(1).max(53)).optional()
             .describe("Array of week numbers"),
-        byHour: z.array(z.number().int().min(0).max(23)).optional()
+        by_hour: z.array(z.number().int().min(0).max(23)).optional()
             .describe("Array of hours"),
-        byMinute: z.array(z.number().int().min(0).max(59)).optional()
+        by_minute: z.array(z.number().int().min(0).max(59)).optional()
             .describe("Array of minutes"),
-        bySecond: z.array(z.number().int().min(0).max(59)).optional()
+        by_second: z.array(z.number().int().min(0).max(59)).optional()
             .describe("Array of seconds"),
-        bySetPosition: z.array(z.number().int()).optional()
+        by_set_position: z.array(z.number().int()).optional()
             .describe("Array of set positions"),
-        timeZone: z.string().optional()
+        time_zone: z.string().optional()
             .describe("Time zone"),
         times: z.number().int().min(1).max(1000).optional()
             .describe("Number of times the recurrence rule repeats"),
@@ -245,21 +245,21 @@ export var RecipeSchema;
             .describe("Priority of the scheduled playlist"),
         start: z.iso.datetime()
             .describe("ISO datetime of the start of the scheduled playlist"),
-        timeZone: z.string()
+        time_zone: z.string()
             .describe("Time zone of the scheduled playlist"),
         duration: z.string()
             .describe("Duration of the scheduled playlist"),
         playlist: RecipeSchema_1.PlaylistSchema,
-        recurrenceRules: z.array(RecipeSchema_1.RecurrenceRuleSchema).optional()
+        recurrence_rules: z.array(RecipeSchema_1.RecurrenceRuleSchema).optional()
             .describe("Array of recurrence rules"),
-        recurrenceOverrides: z.record(z.iso.datetime({ local: true, precision: 0 })
+        recurrence_overrides: z.record(z.iso.datetime({ local: true, precision: 0 })
             .refine((value) => !value.endsWith("Z")), z.record(z.string(), z.json())).optional()
             .describe("Maps recurrence IDs to overridden properties"),
-        onceOn: RecipeSchema_1.DOMEventSchema.optional()
+        once_on: RecipeSchema_1.DOMEventSchema.optional()
             .describe("Once on DOM event"),
-        enableOn: RecipeSchema_1.DOMEventSchema.optional()
+        enable_on: RecipeSchema_1.DOMEventSchema.optional()
             .describe("Enable on DOM event"),
-        disableOn: RecipeSchema_1.DOMEventSchema.optional()
+        disable_on: RecipeSchema_1.DOMEventSchema.optional()
             .describe("Disable on DOM event"),
     }).register(dsbunnyRegistry, {
         id: 'ScheduledPlaylistSchema',
@@ -339,11 +339,11 @@ export var RecipeSchema;
             .describe("ID of the cluster"),
         peers: z.array(z.uuid())
             .describe("Array of peer IDs"),
-        iceServers: z.array(RecipeSchema_1.IceServerSchema)
+        ice_servers: z.array(RecipeSchema_1.IceServerSchema)
             .describe("Array of ICE servers"),
-        signalingServers: z.array(RecipeSchema_1.SignalingServerSchema)
+        signaling_servers: z.array(RecipeSchema_1.SignalingServerSchema)
             .describe("Array of signaling servers"),
-        enableLoopback: z.boolean().optional()
+        enable_loopback: z.boolean().optional()
             .describe("Enable loopback"),
     }).register(dsbunnyRegistry, {
         id: 'ClusterSchema',

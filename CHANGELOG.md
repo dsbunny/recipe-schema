@@ -1,4 +1,9 @@
 # Changelog
+## v6.0.9
+- Convert query and path parameters to follow snake_case.
+- Remove deprecated schemas.
+- Extend `RecipeSchema` with _derived asset_ tagging enable regeneration.
+
 ## v5.1.8
 - Add `recurrenceOverrides` per section 3.3.4 of _draft-ietf-calext-jscalendarbis-22_ as `excludedRecurrenceRules ` is considered obsolete.
 
